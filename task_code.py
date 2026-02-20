@@ -1,35 +1,48 @@
-Your provided Python code for a basic ping pong game using Pygame looks like a good start. However, there are several best practices and potential improvement areas that can enhance readability, maintainability, and functionality. 
+Your code for the table tennis game is off to a good start, but there are several best practices and potential improvements to consider. Here’s a review with suggestions for enhancing the quality of your Python code using Pygame:
 
-Here’s a review of the code you've shared along with some suggestions:
+### General Best Practices
 
-### Code Review
+1. **Code Documentation**: 
+   - Add docstrings to classes and methods to explain the purpose and functionality clearly. This will help other developers (or future you) understand the code more quickly.
 
-1. **Documentation & Comments**: 
-   - The initial part of the code (game settings and classes) lack comments explaining what each part does. Adding docstrings for classes and methods can also improve readability.
-   - It is good to keep a consistent format for comments. For example, you could provide brief descriptions on what each class represents.
+2. **Organized Imports**: 
+   - It's a good practice to list standard library imports before third-party libraries. In your case, since you are only using Pygame, you're safe, but keep this in mind for larger projects.
 
-2. **Constant Naming**:
-   - While the constant names (like `SCREEN_WIDTH`, `FPS`, etc.) are all in uppercase, you may also consider adding an underscore between each word for better readability (though it's not a strict requirement). For instance, `FPS` is acceptable as is.
+### `settings.py`
 
-3. **Game Over Handling**: 
-   - The code does not currently include the logic for handling game-over conditions or displaying the results screen. Include a function to check the ball position related to paddles and the boundaries.
+- **Constants Naming**: Your constant values are named well. You may want to consider prefixing them with an abbreviation, such as `SCREEN_WIDTH` and `SCREEN_HEIGHT`, to make their purpose clearer.
+  
+- **Use of `namedtuple` or Enum**: If you have many settings, consider using `namedtuple` or an `Enum` for colors to enhance readability.
 
-4. **Game Loop Structure**: 
-   - It would be beneficial to include a proper game loop structure with event handling, updating game state, and rendering. 
-   - The game loop should handle quitting the game properly, using `pygame.quit()` followed by `sys.exit()`.
+### `game.py`
 
-5. **Class and Method Separation**:
-   - You may want to separate code into multiple methods to improve the structure, keeping the main loop clean.
-   - Include functions for initialization, event handling, updating game states, and rendering.
+1. **Class Definitions**:
+   - The `Paddle` and `Ball` classes should have an optional parameter for the paddle width and height, allowing for different paddle sizes if required later.
+   
+2. **Ball Class Implementation**:
+   - The Ball class is incomplete. Here's how you can complete the `__init__` method and add movement and drawing capabilities:
 
-6. **Ball Speed Logic**:
-   - The initial speed of the ball could be a fixed value instead of using randomness based on ticks. This makes it predictable, or if randomness is needed, use a more controlled method.
+   ```python
+   class Ball:
+       def __init__(self):
+           self.rect = pygame.Rect(WIDTH // 2, HEIGHT // 2, 15, 15)  # set ball size
+           self.speed_x = BALL_SPEED_X
+           self.speed_y = BALL_SPEED_Y
 
-7. **Performance Optimization**: 
-   - Instead of creating new `pygame.Rect` objects every time within the draw functions, you might look into caching or reusing objects when applicable.
+       def move(self):
+           self.rect.x += self.speed_x
+           self.rect.y += self.speed_y
+           
+           # Bounce off the top/bottom edges
+           if self.rect.top <= 0 or self.rect.bottom >= HEIGHT:
+               self.speed_y *= -1  # Reverse direction
 
-8. **Input Handling**: 
-   - You might want to implement more robust input handling to manage player controls (like in the `move()` function of the Paddle class).
+       def draw(self, screen):
+           pygame.draw.ellipse(screen, WHITE, self.rect)
+   ```
 
-9. **Main Function Indentation**: 
-   - The last line in the provided code snippet appears to be incomplete and the indentation is incorrect. Ensure the game loop and additional
+3. **Collision Detection**:
+   - Implement a basic collision detection method. For example, you could create a `check_collision` method that manages the interaction between the ball and paddles.
+
+4. **Game Logic**:
+   - You need
